@@ -1,0 +1,736 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\TT}{\mathbb T}
+\newcommand{\G}{\mathbb G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ent}{\mathop{\rm Ent}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\sg}{\mathrm{s}}
+\newcommand{\lo}{\underline{\theta}}
+\newcommand{\hi}{\overline{\theta}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\inter}{\operatorname{int}}
+\hypersetup{pdftitle={Two-sided barriers and strict comparison for stationary Gaussian fields},pdfauthor={Zhouding Liu}}
+\title[Two-sided Gaussian barriers]{Two-sided barriers and strict comparison\\ for stationary Gaussian fields}
+\subjclass[2020]{Primary 60G15, 60G60. Secondary 60G10, 60F10, 60G70}
+\keywords{Gaussian persistence, two-sided barriers, spectral measure, small deviations, relative entropy, finite range dependence}
+\begin{document}
+
+\begin{abstract}
+We prove existence of the exponential rate for a stationary Gaussian
+process to stay in an asymmetric interval, as conjectured by Feldheim,
+Feldheim and Mukherjee. A variational formula separates the cost of a
+constant shift from the cost of confinement with the low frequencies
+removed. The rate depends only on the absolutely continuous part of the
+spectrum and the symmetric density of the full spectrum at zero. We also
+determine when independent noise strictly increases the rate. For a
+centered interval this happens exactly when the added spectrum has a
+nonzero absolutely continuous part. For a half-line the same criterion
+holds at finite positive density at zero if the added density there is
+zero. At infinite density the half-line rate is always zero. The proofs
+apply to fields on $\R^d$ and $\Z^d$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+Consider a centered stationary Gaussian process $X$. What is the
+exponential cost of keeping $X$ between two fixed barriers for a long
+time? For symmetric barriers the Gaussian correlation inequality gives
+a subadditive cost. For a single barrier, Feldheim, Feldheim and Mukherjee
+\cite{FFM} proved existence of the exponent under a spectral condition at
+zero. They conjectured existence for asymmetric finite barriers under the
+same condition \cite[Remark 8]{FFM}, and asked when their comparisons
+under addition of independent noise are strict \cite[Remark 4]{FFM}.
+We give a common treatment of these questions.
+
+\subsection{Notation}
+Let $\G=\R^d$ or $\Z^d$, and write $\widehat\G=\R^d$ or
+$\TT^d=(-\pi,\pi]^d$, respectively. Time integrals on the lattice are
+sums. For a finite symmetric nonnegative measure $\rho$ on $\widehat\G$
+let $X_\rho$ be the centered stationary real Gaussian field of covariance
+\[
+ r_\rho(t)=\int e^{\ii t\cdot\lambda}\rho(\dd\lambda).
+\]
+In continuous time we assume a continuous version throughout. Write
+$\rho=f\,\dd\lambda+\rho_{\sg}$ for its Lebesgue decomposition.
+For integer $T\ge1$ put $Q_T=[0,T]^d$ in the continuum and
+$Q_T=\{0,\ldots,T-1\}^d$ on the lattice. For a closed bounded
+interval of positive length or a closed half-line $I$, set
+\[
+ F_\rho(T,I)=-\log\Pp\{ X_\rho(t)\in I,\ t\in Q_T\},\qquad
+ \theta_\rho(I)=\lim_{T\to\infty}T^{-d} F_\rho(T,I).
+\]
+The lower and upper limits are $\lo_\rho(I),\hi_\rho(I)$.
+Integer times suffice by inclusion. Write $I^{+\delta},I^{-\delta}$
+for expansion and contraction by $\delta$ at every finite endpoint,
+and $B_\delta=[-\delta,\delta]$.
+
+For $0\le D<\infty$ the condition at zero is
+\begin{equation}\label{tangent}
+ T^d\int g(T\lambda)\rho(\dd\lambda)\longrightarrow
+ D\int_{\R^d}g(u)\,\dd u\qquad(g\in C_c(\R^d)).
+\end{equation}
+We use $D=\infty$ to mean that $T^d\rho\{|\lambda|\le c/T\}\to\infty$
+for every $c>0$. In one dimension these conditions say precisely
+\[
+ D=\lim_{s\downarrow0}\frac{\rho([-s,s])}{2s}\in[0,\infty],
+\]
+by symmetry and approximation by intervals. We call $D$ the density
+at zero, including when $\rho$ is singular. In higher dimensions
+\eqref{tangent} requires Lebesgue measure as the full limiting measure
+after rescaling.
+
+For an interval $J$ containing zero in its interior we use the spectrum
+obtained by keeping only the absolutely continuous part outside a ball
+of radius $\eps$ about zero. Define
+\begin{equation}\label{phi}
+ \Phi_f(J)=\lim_{\eps\downarrow0}\theta_{f_\eps\,\dd\lambda}(J),
+ \qquad f_\eps=f\ind_{\{|\lambda|>\eps\}} .
+\end{equation}
+
+\begin{theorem}\label{main}
+Suppose $0<D\le\infty$, or $D=0$ and $0\in\inter I$.
+Then $\theta_\rho(I)$ exists, is finite and is unchanged by opening
+either endpoint. The limit in \eqref{phi} exists and is nondecreasing
+as the cutoff decreases. We have
+\begin{equation}\label{formula}
+ \boxed{\displaystyle\quad
+ \theta_\rho(I)=\inf_{x\in\inter I}
+   \left\{\frac{x^2}{2(2\pi)^d D}+\Phi_f(I-x)\right\}.\quad}
+\end{equation}
+At $D=0$ only $x=0$ is allowed. At $D=\infty$ the quadratic cost
+vanishes. In that case the rate for a finite interval equals the rate
+for the centered interval of the same length, and the rate for every
+half-line is zero.
+\end{theorem}
+
+In particular for a purely singular spectrum and $0<D<\infty$ the
+answer is $\dist(0,I)^2/(2(2\pi)^d D)$. A singular spectrum can thus
+affect an asymmetric interval through its density at zero even though
+its centered ball exponent vanishes. In dimension one the theorem
+covers the spectral classes of \cite[Remark 8]{FFM}. It requires only
+sample continuity in place of a logarithmic moment assumption.
+For fields with a spectral singularity, finer scales than volume may
+be needed for one-sided persistence. See \cite{FFMu} for results at
+those scales.
+
+\begin{theorem}\label{strict}
+Let $\nu$ be the spectrum of an independent centered Gaussian field.
+\begin{enumerate}[label=(\roman*)]
+\item For every $\ell>0$ and arbitrary $\rho,\nu$, without a condition
+at zero,
+\[
+ \theta_{\rho+\nu}(B_\ell)\ge\theta_\rho(B_\ell),
+\]
+with equality if and only if $\nu$ is singular.
+\item Under the assumptions of Theorem~\ref{main} with $D<\infty$,
+suppose $\nu$ has density zero at the origin in the sense of
+\eqref{tangent}. Then $\theta_{\rho+\nu}(I)\ge\theta_\rho(I)$,
+with equality if and only if $\nu$ is singular.
+\item For $D=\infty$ the criterion in (i) holds for every bounded
+interval. For a half-line there is equality for every $\nu$.
+\end{enumerate}
+\end{theorem}
+
+Thus the strictness conjecture for a half-line needs the finite-density
+qualification. For example a random constant field plus independent
+noise with a smooth spectral density supported away from zero has the
+same zero half-line exponent as the constant field alone.
+In (i) the inequality and the singular case are known in dimension one
+\cite[Theorems 2 and 3]{FFM}. We include the details needed for general
+fields.
+
+The key step in the proof is to condition on survival and charge relative
+entropy for the change in the law of one spectral component. Convexity
+allows its conditional mean to replace the random component in the
+remaining barrier problem. For existence we average that mean over many
+placements of a fixed cube. For strictness the centered conditional law
+itself must pay positive entropy per unit volume.
+
+\section{Gaussian estimates and centered intervals}
+
+If a Gaussian field has continuous paths, every submeasure of its spectrum
+also admits a continuous version. Indeed in an independent Gaussian splitting,
+each component on a countable dense set is the conditional expectation
+of the sum given that component. Taking this expectation in the space
+of continuous functions on each compact cube proves the assertion by
+Gaussian integrability. Independent sums have the sum of their spectra.
+
+\subsection{Small balls}
+We use the Gaussian correlation inequality \cite{Roy,LM} for symmetric
+convex events. All path events below follow by taking dense grids.
+The cost for a centered interval is at most the sum of the costs on
+a covering by translated cubes. Tiling with cubes of side $L$ and
+covering the remainder with unit cubes gives
+\[
+ \theta_\rho(B_\delta)=\inf_{L\in\N} L^{-d}F_\rho(L,B_\delta)<\infty ,
+\]
+since every open ball about zero has positive probability. The finite
+volume costs are convex in the radius by Pr\'ekopa's theorem. The same
+holds for the limit, so it is continuous for positive radii. The
+Gaussian probability of a translated symmetric convex set is maximal
+at zero by evenness and log-concavity. This proves the weak comparison
+in Theorem~\ref{strict}(i).
+
+\begin{lemma}\label{small}
+If $\zeta$ is singular, then $\theta_\zeta(B_\delta)=0$ for every
+$\delta>0$. If $\zeta_j\le\rho$ and $\zeta_j(\widehat\G)\to0$, then
+$F_{\zeta_j}(1,B_\delta)\to0$.
+\end{lemma}
+\begin{proof}
+First take a singular lattice spectrum and let $C_T$ be the covariance
+matrix on $Q_T$, of size $n=T^d$. For each fixed $u>0$,
+\begin{equation}\label{det}
+ n^{-1}\log\det(I_n+u C_T)\longrightarrow0.
+\end{equation}
+To see this, choose a compact null set carrying all but $\eta$ of the
+mass. In a regular frequency mesh of side $h/T$, the number of cells
+meeting this set is $o(n)$ for fixed $h>0$, by the volume of its shrinking
+neighborhoods. Project onto the span of one Fourier vector
+$(e^{\ii t\cdot\lambda})_{t\in Q_T}$ per such cell. Each represented
+vector differs from its representative by at most $C_d h\sqrt n$.
+The trace on the orthogonal complement is at most
+$n(\eta+C_d h^2\zeta(\TT^d))$. Thus all but the largest $o(n)$ eigenvalues
+have at most this total. The contribution of the largest ones to
+\eqref{det} is $o(1)$ by concavity of $\log$ and $\tr C_T=n\zeta(\TT^d)$.
+Apply $\log(1+x)\le x$ to the rest and send $\eta,h$ to zero.
+
+Tilt the Gaussian law by $\exp(-u\sum X_t^2/2)$. The normalizing
+integral is $\det(I_n+u C_T)^{-1/2}$ and the new covariance is at most
+$u^{-1}I_n$. By centered comparison,
+\[
+ \Pp\{\max_{Q_T}|X_t|\le\delta\}
+ \ge\det(I_n+u C_T)^{-1/2}\Pp\{|N(0,1)|\le\sqrt u\,\delta\}^n.
+\]
+Take the volume limit and then $u\to\infty$.
+
+A continuous field sampled on any grid $m^{-1}\Z^d$ has a singular
+lattice spectrum if the original one is singular, by scaling and folding.
+Use the grid ball of radius $\delta/2$ and, in each unit cube, the
+constraint that the oscillation at distances at most $\sqrt d/m$ is
+at most $\delta/2$. The latter are symmetric convex events. Their
+unit-cube probabilities tend to one as $m\to\infty$. The correlation
+inequality, first with $m$ fixed and then letting it increase, proves
+the claim. Finally the fields of spectra $\zeta_j\le\rho$ have oscillation
+tails bounded by those for $\rho$ by centered comparison. Their fixed
+grid values tend to zero in probability. This proves the last assertion.
+\end{proof}
+
+It follows by splitting off the singular part, allowing an arbitrarily
+small loss in radius and using continuity, that for every $\rho$
+\begin{equation}\label{ball}
+ \theta_\rho(B_\ell)=\theta_{f\,\dd\lambda}(B_\ell)
+       =\lim_{\eps\downarrow0}\theta_{f_\eps\,\dd\lambda}(B_\ell).
+\end{equation}
+Indeed the deleted absolutely continuous low band has vanishing mass
+and is dominated by $f\,\dd\lambda$, so Lemma~\ref{small} applies.
+
+\subsection{Smooth spatial averages}
+For a nonnegative smooth function $w$ compactly supported in $(0,1)^d$
+with integral one, write
+\[
+ c_T=\int_{Q_T} w(s/T)\,\dd s,\qquad
+ A_T(t)=c_T^{-1}\int_{Q_T}w(s/T)X_\rho(t+s)\,\dd s.
+\]
+Here $c_T\sim T^d$ and formulas on the lattice are for large $T$.
+If \eqref{tangent} holds, then
+\begin{align}
+ T^d\Var A_T(0)&\longrightarrow (2\pi)^d D\int w^2,\label{average}\\
+ \sup_{t\in Q_L}T^d\Var(A_T(t)-A_T(0))&\longrightarrow0
+                 \qquad(L\text{ fixed}).\label{flat}
+\end{align}
+Indeed the multiplier at $u/T$ tends locally uniformly to
+$\widehat w(u)=\int w(s)e^{\ii s\cdot u}\,\dd s$ and is bounded by
+$C_k(1+|u|)^{-k}$ for every $k$ throughout $T\widehat\G$.
+On the lattice use repeated finite differences in a largest coordinate
+and $|e^{\ii v}-1|\ge2|v|/\pi$ for $|v|\le\pi$.
+Condition \eqref{tangent} implies $\rho\{|\lambda|\le r\}\le C r^d$,
+so dyadic summation bounds the tails uniformly. Plancherel yields
+\eqref{average}. The extra factor $|e^{\ii t\cdot u/T}-1|^2$ tends
+to zero on compact sets uniformly for $t\in Q_L$, proving \eqref{flat}.
+
+\subsection{The cost of a constant shift}
+
+\begin{lemma}\label{shift}
+For $0<D\le\infty$, $x\in\R$ and $\delta>0$,
+\[
+ \hi_\rho(x+B_\delta)
+ \le\frac{x^2}{2(2\pi)^d D}+\theta_\rho(B_{\delta/2}).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to approximate $x$ on $Q_T$ within $\delta/2$ by a Gaussian
+reproducing kernel Hilbert space function $h_T$. Indeed, the
+Cameron--Martin formula and symmetry on the centered ball show that
+translation by $h_T$ lowers its probability by at most the factor
+$\exp(-\|h_T\|^2_{\HH}/2)$, by averaging opposite signs in the likelihood.
+A function $\int e^{\ii t\cdot\lambda}a(\lambda)\rho(\dd\lambda)$
+with $a(-\lambda)=\overline{a(\lambda)}$ has squared norm at most
+$\int|a|^2\dd\rho$ by the spectral representation.
+
+For finite positive $D$ choose a continuous compactly supported $g$ of
+the same symmetry such that
+\[
+ \sup_{s\in[0,1]^d}\left|\int e^{\ii s\cdot u}g(u)\,\dd u-1\right|
+ <\eta,\qquad \int|g(u)|^2\,\dd u\le (2\pi)^{-d}+\eta.
+\]
+Take the normalized inverse Fourier transform of a smooth function
+equal to one on the unit cube and supported in a slightly larger cube,
+then truncate in frequency. Use
+$a_T(\lambda)=x T^d g(T\lambda)/D$. By \eqref{tangent}, the approximation
+error is at most $|x|\eta+o(1)$, uniformly by compactness of the family
+of test functions, and
+\[
+ \limsup_T T^{-d}\|h_T\|_{\HH}^2\le x^2\big((2\pi)^{-d}+\eta\big)/D .
+\]
+Let $\eta\downarrow0$. At $D=\infty$ instead take $a_T$ constant on
+$\{|\lambda|\le c/T\}$ with integral $x$ and zero elsewhere. For small
+$c$ this gives the required accuracy and squared norm $o(T^d)$.
+\end{proof}
+
+It follows that $F_\rho(T,I)=O(T^d)$ for the intervals of
+Theorem~\ref{main}, also after a sufficiently small contraction.
+If $0\in\inter I$ the centered ball alone gives this bound. We will use
+the resulting endpoint continuity in the form
+\begin{equation}\label{regular}
+ \lim_{\delta\downarrow0}\limsup_T T^{-d}
+ \big(F_\rho(T,I^{-\delta})-F_\rho(T,I^{+\delta})\big)=0 .
+\end{equation}
+Indeed $s\mapsto F_\rho(T,I^{+s})$ is nonincreasing and convex by
+Pr\'ekopa's theorem, with negative $s$ interpreted as contraction.
+The bound on a larger interval of $s$ gives a uniform Lipschitz constant
+after volume normalization.
+
+\section{Deletion of a spectral component}
+
+Let $X,V$ be independent centered Gaussian fields of spectra $\rho,\nu$.
+Write $P$ for the product law, $A=\{X+V\in I\text{ on }Q_T\}$,
+$Q=P(\,\cdot\mid A)$ when $P(A)>0$, and $m(t)=\E_Q V(t)$.
+Let $H(Q\mid P)$ denote relative entropy. For a deterministic path $z$ put
+\[
+ G_\rho(T,I,z)=-\log\Pp\{X(t)+z(t)\in I,\ t\in Q_T\}.
+\]
+This functional is convex and lower semicontinuous in the uniform norm
+by Gaussian log-concavity and the closed constraints. These statements
+also follow by increasing finite grids. The entropy chain rule and
+Jensen's inequality give
+\begin{equation}\label{ent}
+ F_{\rho+\nu}(T,I)
+ =H(Q_V\mid P_V)+\E_Q G_\rho(T,I,V)
+ \ge H(Q_V\mid P_V)+G_\rho(T,I,m).
+\end{equation}
+Indeed given $V$ the law of $X$ under $Q$ is the corresponding restricted
+Gaussian law. On every compact cube the expectations of paths are
+well defined by Gaussian integrability. For every centered Gaussian
+linear statistic $Z$ under $P$ we have
+\begin{equation}\label{cost}
+ |\E_Q Z|^2\le2\Var_P(Z)H(Q\mid P),
+\end{equation}
+by optimizing the entropy bound for exponential moments. We can use
+$H(Q_V\mid P_V)$ on the right when $Z$ depends only on $V$.
+
+\begin{lemma}\label{delete}
+Suppose $\nu$ has density zero at zero, $F_{\rho+\nu}(T,I)=O(T^d)$
+and \eqref{regular} holds for $\rho,I$. Then
+\[
+ \lo_{\rho+\nu}(I)\ge\lo_\rho(I),\qquad
+ \hi_{\rho+\nu}(I)\ge\hi_\rho(I).
+\]
+If $\theta_\rho(I)$ exists and $H(Q_V\mid P_V)\ge cT^d$ for all
+sufficiently large $T$, then $\lo_{\rho+\nu}(I)\ge\theta_\rho(I)+c$.
+\end{lemma}
+\begin{proof}
+Fix $0<\eta<1$ and put $k=\lfloor\eta T\rfloor$. For each $s\in Q_k$,
+restriction to $s+Q_{T-k}$ and stationarity give
+$G_\rho(T,I,m)\ge G_\rho(T-k,I,m(s+\cdot))$. Average using the smooth
+weights of \eqref{average} at scale $k$ and use convexity. The averaged
+shift is uniformly $o(1)$ by \eqref{cost}, since the smoothed average
+of $V$ has variance $o(k^{-d})$ independently of its location and
+$H(Q\mid P)=F_{\rho+\nu}(T,I)$. Hence for fixed $\delta>0$ and large $T$,
+\begin{equation}\label{del}
+ F_{\rho+\nu}(T,I)\ge H(Q_V\mid P_V)+F_\rho(T-k,I^{+\delta}).
+\end{equation}
+The integers $T-k$ visit every sufficiently large integer. Divide by $T^d$,
+take lower or upper limits and use \eqref{regular}, then let $\eta\to0$.
+\end{proof}
+
+\subsection{Approximation with zero density at zero}
+
+For later use we specify a single approximation to $f$. There are
+nonnegative even spectral densities $h_j$ with finite range covariance,
+$h_j(0)=0$, continuous at zero, such that $\|f-h_j\|_1\to0$ and
+\begin{equation}\label{errors}
+ \theta_{(h_j-f)_+\,\dd\lambda}(B_\delta)
+ +\theta_{(f-h_j)_+\,\dd\lambda}(B_\delta)\longrightarrow0
+ \qquad(\delta>0).
+\end{equation}
+To construct them, approximate $\sqrt f$ in $L^2$ by smooth real even
+functions $g_j$ supported away from zero and of compact support.
+Take $g_j=0$ near the edge of the coordinate chart in the torus case.
+The spectra $|g_j^2-f|\,\dd\lambda$ have vanishing mass. For the path
+estimate we choose $g_j$ more specifically. First truncate $\sqrt f$
+to a compact band away from zero with removed mass tending to zero.
+For each fixed band approximate the truncated function by a smooth
+one on a slightly larger band so accurately that the field of the
+absolute difference of squared densities has expected unit-cube supremum
+in absolute value at most $1/j$. This is possible since on bounded bands
+that expectation is bounded by a band-dependent constant times the
+square root of the mass, by Sobolev embedding applied with more than
+$d/2$ derivatives. On the lattice the unit cube is one point.
+
+Next approximate $g_j$ in the Schwartz topology by Fourier transforms
+of smooth compactly supported kernels, by cutting off its inverse
+transform. Subtract the value at zero times a fixed real even Schwartz
+function equal to one at zero with compactly supported inverse transform.
+On the torus use even trigonometric polynomials and subtract a constant.
+Square the result to get $h_j$. This gives finite range covariance and
+allows the field of spectral density $|h_j-g_j^2|$ to have expected
+unit-cube supremum in absolute value at most $1/j$, by the same Sobolev
+estimate with the corresponding spectral moment. The removed mass was
+dominated by $f\,\dd\lambda$, so Lemma~\ref{small}, independent addition
+and centered comparison give \eqref{errors}.
+
+For finite range covariance the volume rate exists for any fixed
+interval, possibly with value infinity. Indeed if $R$ is an integer
+larger than the dependence range in maximum norm, packing independent
+cubes gives
+\begin{equation}\label{pack}
+ \lo_{h_j\,\dd\lambda}(I)\ge
+ F_{h_j\,\dd\lambda}(L,I)/(L+R)^d\qquad(L\in\N).
+\end{equation}
+Taking the upper limit in $L$ proves existence.
+
+\begin{proposition}\label{zero}
+If $D=0$ and $0\in\inter I$, then $\theta_\rho(I)$ exists and equals
+$\Phi_f(I)$.
+\end{proposition}
+\begin{proof}
+Write $\mu_j=h_j\,\dd\lambda$ and form the common dominating spectrum
+\[
+ \sigma_j=\rho+(h_j-f)_+\,\dd\lambda
+         =\mu_j+\rho_{\sg}+(f-h_j)_+\,\dd\lambda .
+\]
+All spectra have zero density at zero. Both added spectra have ball
+rates tending to zero for each fixed radius by Lemma~\ref{small} and
+\eqref{errors}. On the one hand Lemma~\ref{delete} gives
+$\hi_\rho(I)\le\hi_{\sigma_j}(I)\le\theta_{\mu_j}(I^{-\delta})+o_j(1)$,
+where the second bound uses independence and a ball of radius $\delta$.
+On the other hand
+\[
+ \theta_{\mu_j}(I^{-\delta})\le\lo_{\sigma_j}(I^{-\delta})
+       \le\lo_\rho(I^{-2\delta})+o_j(1).
+\]
+Take $j\to\infty$ and then $\delta\downarrow0$ using \eqref{regular}.
+This proves existence for every such $\rho$, including the spectra in
+\eqref{phi}. Their exponents increase as $\eps$ decreases, by
+Lemma~\ref{delete}, and are bounded above by $\theta_\rho(I)$.
+The reverse bound in the limit follows by adding the missing singular
+part and low band to $f_\eps\,\dd\lambda$ using a ball of radius
+$\delta$. More explicitly,
+$\theta_\rho(I^{+\delta})\le\theta_{f_\eps\,\dd\lambda}(I)+o_\eps(1)$
+by Lemma~\ref{small}. Use \eqref{regular} once more.
+\end{proof}
+
+\section{Identification of the volume rate}
+
+We use the finite range approximation once more. Its role here is to
+give a lower bound by many independent local costs, with a single
+constant shift selected by the conditional law.
+
+\begin{lemma}\label{tile}
+Let $\mu$ have finite range covariance and let $\nu$ satisfy
+\eqref{tangent} with $0<D<\infty$. Suppose $F_{\mu+\nu}(T,J)=O(T^d)$.
+For every $\delta>0$ there is a real $x$ such that
+\[
+ \lo_{\mu+\nu}(J)\ge\frac{x^2}{2(2\pi)^dD}+
+                         \theta_\mu(J^{+\delta}-x).
+\]
+\end{lemma}
+\begin{proof}
+Fix smooth weights $w$ as in \eqref{average} and a subsequence attaining
+the lower limit. Apply \eqref{ent} with $X$ of spectrum $\mu$ and $V$
+of spectrum $\nu$, and denote the conditional mean of $V$ by $m_T$.
+The weighted spatial mean $x_T=\E_Q A_T(0)$ of $V$ is bounded by
+\eqref{cost} and \eqref{average}. On a further subsequence $x_T\to x_w$,
+and
+\begin{equation}\label{firstcost}
+ \liminf T^{-d} H(Q_V\mid P_V)\ge\frac{x_w^2}{2(2\pi)^dD\int w^2}.
+\end{equation}
+
+For fixed $L$ take $R$ as in \eqref{pack} and put $P_0=L+R$.
+For each translate of $P_0\Z^d$, the cubes of side $L$ starting on
+that translate are independent for $X$. The cost $G_\mu(T,J,m_T)$
+is at least the sum of the local costs over cubes contained in $Q_T$.
+Weight each such cost by $w(s/T)/\|w\|_\infty$ at its starting point
+$s$. Integrating over the translates in $[0,P_0)^d$ (summing over residues
+on the lattice) gives, for large $T$,
+\[
+ G_\mu(T,J,m_T)\ge
+ \frac{1}{P_0^d\|w\|_\infty}
+ \int_{Q_T}w(s/T)G_\mu(L,J,m_T(s+\cdot))\,\dd s .
+\]
+The support of $w$ avoids the boundary. By convexity we can average
+the shift inside $G_\mu$. This average converges uniformly on $Q_L$ to
+$x_w$, by \eqref{flat} and \eqref{cost} applied to $A_T(t)-A_T(0)$.
+Divide by $T^d$ and take the lower limit on the chosen subsequence.
+Using \eqref{firstcost} and then $L\to\infty$ yields
+\[
+ \lo_{\mu+\nu}(J)\ge\frac{x_w^2}{2(2\pi)^dD\int w^2}
+       +\frac{\theta_\mu(J^{+\delta/2}-x_w)}{\|w\|_\infty}.
+\]
+Finally take smooth weights with $\|w\|_\infty\to1$ and $\int w^2\to1$.
+The first term bounds $x_w$, so pass to a convergent subsequence with
+limit $x$. The extra $\delta/2$ of slack gives the asserted bound by
+inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proposition~\ref{zero} treats $D=0$. In the remaining cases the limit
+in \eqref{phi} exists by the same proposition applied to the cutoff
+spectra and monotonicity under deletion. It is finite because the
+cost is bounded by that of a centered interval contained in $J$,
+using \eqref{ball}.
+
+For the upper bound choose $x\in\inter I$. Split $\rho$ into
+$f_\eps\,\dd\lambda$ and the remainder $\nu_\eps$.
+The latter has density $D$ at zero and
+$\theta_{\nu_\eps}(B_{\delta/2})\to0$ for fixed $\delta>0$ by
+Lemma~\ref{small}. Independent addition and Lemma~\ref{shift} give
+\[
+ \hi_\rho(I^{+\delta})\le\theta_{f_\eps\,\dd\lambda}(I-x)
+       +\frac{x^2}{2(2\pi)^dD}+\theta_{\nu_\eps}(B_{\delta/2}).
+\]
+Let $\eps\downarrow0$ and then $\delta\downarrow0$ using \eqref{regular}.
+For $D=\infty$ this upper bound suffices. In a bounded interval take
+$x$ at its midpoint and apply centered comparison and \eqref{ball} for
+the opposite bound. For a half-line let $x$ move arbitrarily far inside.
+The centered ball rate tends to zero as the radius increases, by the
+unit-cube bound.
+
+Suppose $0<D<\infty$. Use $\mu_j,\sigma_j$ as in the proof of
+Proposition~\ref{zero}. The remainder $\sigma_j-\mu_j$ has density $D$
+at zero since $h_j(0)=0$ and $h_j$ is continuous there.
+For fixed small $\delta>0$, addition of the missing spectrum in
+\eqref{errors} and Lemma~\ref{tile} give some $x_j$ with
+\begin{align}
+ \lo_\rho(I^{-3\delta})+o_j(1)
+ &\ge \lo_{\sigma_j}(I^{-2\delta}) \notag\\
+ &\ge \frac{x_j^2}{2(2\pi)^dD}
+                  +\theta_{\mu_j}(I^{-\delta}-x_j).             \label{lb}
+\end{align}
+Necessarily $x_j\in I^{-\delta}$. Otherwise the barrier for $\mu_j$
+would force a smooth average a fixed distance from zero, with variance
+$o(T^{-d})$ by \eqref{average}. Its rate would be infinite.
+
+To compare the last term with the cutoff spectrum, put
+$\zeta=(f_\eps-h_j)_+\,\dd\lambda$. Its ball cost at radius $\delta/2$
+tends to zero with $j$ uniformly in $\eps$ by \eqref{errors}.
+The spectrum $\mu_j+\zeta$ dominates $f_\eps\,\dd\lambda$ and has zero
+density at zero. The first two intervals below contain zero in their
+interior. The last rate exists by finite range dependence. Lemma~\ref{delete} and independent addition give
+\[
+ \theta_{f_\eps\,\dd\lambda}(I-x_j)
+ \le\theta_{\mu_j+\zeta}(I^{-\delta/2}-x_j)
+ \le\theta_{\mu_j}(I^{-\delta}-x_j)+o_j(1).
+\]
+Let $\eps\downarrow0$. The right side of \eqref{lb} is therefore at least
+the infimum in \eqref{formula} up to $o_j(1)$. Let $j\to\infty$ and
+then $\delta\downarrow0$. This proves the formula and existence.
+Endpoint conventions follow by \eqref{regular}.
+\end{proof}
+
+\section{Strict comparison}
+
+We show that an absolutely continuous band of added noise contributes
+positive entropy per unit volume to \eqref{ent}. The argument uses the
+actual conditional law after subtracting its mean.
+
+\begin{lemma}\label{entropy}
+Let $V$ have a nonzero bounded spectral density of compact support and let
+$X$ be an independent centered stationary Gaussian field. Use $P,Q,A$
+as in \eqref{ent}. Assume $-\log P(A)=O(T^d)$. If $I$ is bounded,
+or if $I$ is a half-line and the spectrum of $X+V$ satisfies
+\eqref{tangent} with finite density, then for some $c>0$ and all large $T$,
+\[
+ H(Q_V\mid P_V)\ge c T^d.
+\]
+\end{lemma}
+\begin{proof}
+By reflection let $a$ be the finite lower endpoint. Write
+$u_t=X(t)-\E_Q X(t)$, $v_t=V(t)-\E_Q V(t)$,
+$\tau^2=\Var_P X(0)$ and $\sigma^2=\Var_P V(0)>0$.
+
+\smallskip
+\noindent\emph{Many bounded gaps.}
+For some $K<\infty$, at least $c_1 T^d$ sites on a translate of the
+unit lattice in $Q_T$ satisfy
+\[
+ 0\le \E_Q(X(t)+V(t))-a\le K .
+\]
+For bounded $I$ this holds everywhere. Otherwise use \eqref{average}
+and \eqref{cost} for $X+V$. The nonnegative gap has bounded weighted
+average for a fixed $w$. Markov's inequality and boundedness of $w$ give
+the claim on a set of volume at least $c_1 T^d$. In the continuum average
+the count over translates in $[0,1)^d$. Fix a set $S$ of these sites.
+
+\smallskip
+\noindent\emph{A test for the centered law.}
+For every $t$ and real $s,h$,
+\begin{equation}\label{bl}
+ \E_Q e^{s u_t+h v_t}\le
+            \exp\big((s^2\tau^2+h^2\sigma^2)/2\big).
+\end{equation}
+Indeed, for $Z=sX(t)+hV(t)$ the function
+$\log \E_P[\ind_A e^{zZ}]-z^2\Var_P(Z)/2$ is concave in real $z$.
+By Gaussian tilting it is the log probability of the same convex event
+with a deterministic shift linear in $z$, first on finite grids and then
+in the limit. The tangent inequality at zero proves \eqref{bl}.
+
+For $t\in S$ we have $u_t+v_t\ge-K$ under $Q$. Thus for $h>1$,
+\[
+ \E_Q e^{-h v_t}\le e^K\E_Q e^{u_t-(h-1)v_t}
+          \le \exp\big(K+\tau^2/2+(h-1)^2\sigma^2/2\big).
+\]
+Choose $h$ so large that this is less than half of $e^{h^2\sigma^2/2}$.
+Truncating $e^{-h z}$ from above at a sufficiently large fixed height
+gives a bounded Lipschitz function $g$ with
+\begin{equation}\label{test}
+ \E_P g(V(t))-\E_Q g(v_t)\ge c_2>0\qquad(t\in S).
+\end{equation}
+
+\smallskip
+\noindent\emph{Entropy of the sample.}
+The covariance $C$ of $(V(t))_{t\in S}$ has uniformly bounded operator
+norm. Indeed the folded spectral density on the torus is bounded by
+the compact support and boundedness hypotheses, so the assertion follows
+by integrating a squared trigonometric polynomial. The covariance is
+positive definite since a nonzero trigonometric polynomial cannot
+vanish on a set of positive measure. Let $P_S$ be this Gaussian law,
+$Q_S$ the conditioned sample law, and $Q_S^0$ its translate to mean
+zero. The Gaussian density formula and entropy contraction under
+projection give
+\[
+ H(Q_V\mid P_V)\ge H(Q_S\mid P_S)
+       =H(Q_S^0\mid P_S)+\tfrac12 m_S^\top C^{-1}m_S
+       \ge H(Q_S^0\mid P_S),
+\]
+where $m_S$ is the mean under $Q_S$. For $G(z)=\sum_{t\in S}g(z_t)$
+Gaussian concentration gives
+\[
+ \log\E_{P_S}\exp\big(\lambda(\E_{P_S}G-G)\big)
+     \le\tfrac12\lambda^2\|C\|\,|S|\,\operatorname{Lip}(g)^2.
+\]
+This is the usual Gaussian Lipschitz bound applied after the linear map
+$C^{1/2}$. Testing relative entropy with $\lambda(\E_{P_S}G-G)$ and
+using \eqref{test} proves the lower bound $c_3|S|$ for small fixed
+$\lambda>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strict}]
+For singular additions the assertions follow from \eqref{ball} and
+Theorem~\ref{main}. Otherwise take a nonzero bounded absolutely
+continuous submeasure $\xi\le\nu$ on a compact band away from zero,
+by truncation. For (i) apply \eqref{ent} with $V$ of spectrum $\xi$.
+The shifted cost is at least the centered one by centered comparison,
+and Lemma~\ref{entropy} gives a strict increase. The rest of $\nu$
+cannot decrease the rate. For (ii), apply Lemmas~\ref{entropy} and
+\ref{delete} first with $\xi$. The total cost is $O(T^d)$ by
+Lemma~\ref{shift} or the centered ball bound. Apply
+Lemma~\ref{delete} again with $\nu-\xi$, which still has density zero
+at zero. Part (iii) follows from (i) and Theorem~\ref{main}.
+\end{proof}
+
+\begin{corollary}\label{pure}
+If $0<D<\infty$ and $f$ is nonzero, then
+\[
+ \theta_\rho(I)>\frac{\dist(0,I)^2}{2(2\pi)^d D}.
+\]
+\end{corollary}
+\begin{proof}
+Delete a nonzero absolutely continuous band away from zero.
+The remaining spectrum has the same $D$, so \eqref{formula} gives
+the weak lower bound and Theorem~\ref{strict} makes it strict.
+\end{proof}
+
+\begin{corollary}
+Let $\rho,\nu$ have finite positive densities $D_\rho,D_\nu$ at zero
+in the sense of \eqref{tangent}. If $\nu$ is singular, then
+\[
+ \theta_{\rho+\nu}(I)=\inf_{z\in\R}
+ \left\{\theta_\rho(I-z)+\frac{z^2}{2(2\pi)^d D_\nu}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+Expand $\theta_\rho(I-z)$ by \eqref{formula}. At fixed total shift
+$x$, the minimum of $(x-z)^2/D_\rho+z^2/D_\nu$ is
+$x^2/(D_\rho+D_\nu)$. The absolutely continuous part is unchanged.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FFM}
+N.~D.~Feldheim, O.~N.~Feldheim and S.~Mukherjee,
+\href{https://doi.org/10.1002/cpa.22255}{Persistence and ball exponents for Gaussian stationary processes},
+\emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 1949--2000.
+Numbering refers to the \href{https://u.cs.biu.ac.il/~feldhen/Papers/FFM.pdf}{authors' manuscript}.
+
+\bibitem{FFMu}
+N.~Feldheim, O.~Feldheim and S.~Muirhead,
+\href{https://arxiv.org/abs/2605.20587}{Persistence and entropic repulsion of stationary Gaussian fields with spectral singularity at the origin},
+preprint, arXiv:2605.20587 (2026).
+
+\bibitem{LM}
+R.~Lata\l a and D.~Matlak,
+\href{https://doi.org/10.1007/978-3-319-45282-1_17}{Royen's proof of the Gaussian correlation inequality},
+in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math.
+\textbf{2169}, Springer, 2017, 265--275.
+
+\bibitem{Roy}
+T.~Royen,
+\href{https://arxiv.org/abs/1408.1028}{A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions},
+arXiv:1408.1028 (2014).
+\end{thebibliography}
+\end{document}
