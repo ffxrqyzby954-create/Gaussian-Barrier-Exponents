@@ -27,7 +27,7 @@ Here $D$ is the density of the full spectral measure at zero, defined by the res
 
 Corollary 5.3 gives a formula for adding singular noise of positive finite density at zero. The main tools are conditional relative entropy, averaging over translations of cubes, and finite range approximation.
 
-This is an AI-assisted, unrefereed proof. Independent checks of Sections 3–5, particularly the treatment of spectral approximations and the entropy estimate, are welcome.
+This proof has not been peer reviewed. Independent checks of Sections 3–5, particularly the treatment of spectral approximations and the entropy estimate, are welcome.
 
 Build with `latexmk -pdf Gaussian_Barriers.tex` using TeX Live.
 
